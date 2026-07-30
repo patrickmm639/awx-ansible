@@ -1,0 +1,13 @@
+---
+- name: Verificar uptime
+  hosts: all
+  gather_facts: no
+
+  tasks:
+    - name: Ejecutar uptime
+      command: uptime
+      register: resultado
+
+    - name: Mostrar salida
+      debug:
+        var: resultado.stdout
